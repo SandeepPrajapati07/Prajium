@@ -53,3 +53,16 @@ describe("GEO endpoints", () => {
     expect(rules.every((x) => x.disallow === "/api/")).toBe(true);
   });
 });
+
+describe("icons", () => {
+  it("gives Google a raster logo and lists every manifest icon that exists", async () => {
+    const { existsSync } = await import("node:fs");
+    const org = JSON.parse(organizationJsonLd())["@graph"][0];
+    expect(org.logo.url).toMatch(/\/icon-512\.png$/);
+    const { default: manifest } = await import("@/app/manifest");
+    for (const icon of manifest().icons ?? []) {
+      const file = ["favicon.ico", "icon.svg"].includes(icon.src.slice(1)) ? `src/app${icon.src}` : `public${icon.src}`;
+      expect(existsSync(file), file).toBe(true);
+    }
+  });
+});

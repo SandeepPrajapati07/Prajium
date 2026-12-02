@@ -35,7 +35,6 @@ export const contactSchema = z.object({
   company: z.string().max(0).optional().or(z.literal("")),
 });
 
-export type ContactInput = z.input<typeof contactSchema>;
 export type ContactData = z.output<typeof contactSchema>;
 export type ContactFieldErrors = Partial<Record<"name" | "email" | "message", string>>;
 

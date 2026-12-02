@@ -22,6 +22,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/", types: { "text/plain": "/llms.txt" } },
   keywords: [...siteConfig.knowsAbout, ...siteConfig.markets.map((m) => `software development company ${m}`)],
   category: "technology",
+  applicationName: siteConfig.legalName,
+  appleWebApp: { title: "Prajium", statusBarStyle: "default" },
   openGraph: {
     type: "website",
     url: "/",

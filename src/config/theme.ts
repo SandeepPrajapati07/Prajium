@@ -1,7 +1,6 @@
 export type ThemeMode = "light" | "dark";
 
 export const THEME_STORAGE_KEY = "theme";
-export const DEFAULT_THEME: ThemeMode = "light";
 
 /** Scene palette used for each UI theme (see [data-time] tokens in globals.css). */
 export const themeToScene: Record<ThemeMode, "day" | "night"> = { light: "day", dark: "night" };

@@ -25,7 +25,9 @@ export function organizationJsonLd() {
         "@id": ORG_ID,
         name: siteConfig.legalName,
         url: siteConfig.url,
-        logo: `${siteConfig.url}/icon.svg`,
+        // Google needs a raster logo (min 112×112) for the knowledge panel / result logo.
+        logo: { "@type": "ImageObject", url: `${siteConfig.url}/icon-512.png`, width: 512, height: 512 },
+        image: `${siteConfig.url}/icon-512.png`,
         email: siteConfig.email,
         description: siteConfig.description,
         slogan: siteConfig.tagline,
