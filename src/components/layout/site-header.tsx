@@ -68,6 +68,8 @@ export default function SiteHeader() {
   const [hidden, setHidden] = useState(false);
   const [clock, setClock] = useState("");
   const [pal, setPal] = useState(false);
+  // The menu's scenery (six animated SVG landscapes) is only mounted once the menu is first opened.
+  const [scenery, setScenery] = useState(false);
   const [q, setQ] = useState("");
   const [sel, setSel] = useState(0);
   const menuBtn = useRef<HTMLButtonElement>(null);
@@ -86,15 +88,26 @@ export default function SiteHeader() {
   // Header state on scroll.
   useEffect(() => {
     let last = 0;
-    const onScroll = () => {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
       const y = window.scrollY;
       setScrolled(y > 40);
-      setHidden(y > last && y > 400);
-      last = y;
+      // small dead-zone so tiny touch jitters don't flicker the header in and out
+      if (Math.abs(y - last) > 6) {
+        setHidden(y > last && y > 400);
+        last = y;
+      }
     };
-    onScroll();
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   // Live studio clock in the menu footer.
@@ -114,6 +127,7 @@ export default function SiteHeader() {
     }
     const idx = mainNav.findIndex((n) => isActive(pathname, n.href));
     setActive(idx < 0 ? 0 : idx);
+    setScenery(true);
     setOpen(true);
   }, [pathname]);
 
@@ -124,7 +138,7 @@ export default function SiteHeader() {
   // Move focus into the menu when it opens.
   useEffect(() => {
     if (!open) return;
-    const t = setTimeout(() => menuRef.current?.querySelector<HTMLAnchorElement>(".menu-list a")?.focus({ preventScroll: true }), 420);
+    const t = setTimeout(() => menuRef.current?.querySelector<HTMLAnchorElement>(".menu-list a")?.focus({ preventScroll: true }), 260);
     return () => clearTimeout(t);
   }, [open]);
 
@@ -256,11 +270,12 @@ export default function SiteHeader() {
       >
         {/* Full-bleed scenery: crossfades to the hovered link's time of day (no frame). */}
         <div className="menu-scenery" aria-hidden="true">
-          {mainNav.map((n, i) => (
-            <div key={n.href} className={`ms${active === i ? " active" : ""}`} data-time={n.preview.time}>
-              <Scene id={`mv${i}`} sunX={n.preview.sunX} sunY={n.preview.sunY} trees={n.preview.trees} decorative />
-            </div>
-          ))}
+          {scenery &&
+            mainNav.map((n, i) => (
+              <div key={n.href} className={`ms${active === i ? " active" : ""}`} data-time={n.preview.time}>
+                <Scene id={`mv${i}`} sunX={n.preview.sunX} sunY={n.preview.sunY} trees={n.preview.trees} decorative />
+              </div>
+            ))}
         </div>
 
         <div className="menu-grid">

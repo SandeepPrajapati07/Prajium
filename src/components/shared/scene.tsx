@@ -119,9 +119,12 @@ export default function Scene({ id, sunX = 1060, sunY = 330, trees = true, class
           <stop offset="0" style={{ stopColor: "#fff", stopOpacity: 0 }} />
           <stop offset="1" style={{ stopColor: "#fff", stopOpacity: 0.95 }} />
         </linearGradient>
-        <filter id={`${id}-blur`} x="-20%" y="-200%" width="140%" height="500%">
-          <feGaussianBlur stdDeviation="16" />
-        </filter>
+        {/* Soft mist drawn with a gradient — a blur filter on a drifting group re-filters every frame. */}
+        <radialGradient id={`${id}-mist`}>
+          <stop offset="0" style={{ stopColor: "var(--cloud)", stopOpacity: 0.9 }} />
+          <stop offset="0.55" style={{ stopColor: "var(--cloud)", stopOpacity: 0.45 }} />
+          <stop offset="1" style={{ stopColor: "var(--cloud)", stopOpacity: 0 }} />
+        </radialGradient>
         <filter id={`${id}-ray-blur`} x="-50%" y="-50%" width="200%" height="200%">
           <feGaussianBlur stdDeviation="6" />
         </filter>
@@ -160,9 +163,9 @@ export default function Scene({ id, sunX = 1060, sunY = 330, trees = true, class
             className="sc-back"
             d="M0,604 C140,566 230,530 300,504 L382,446 L470,500 C560,470 612,408 662,384 L722,352 L792,414 C860,446 922,384 982,362 L1052,330 L1132,412 C1202,452 1302,432 1362,402 L1432,372 L1502,432 C1542,470 1580,500 1600,520 V900 H0 Z"
           />
-          <g filter={`url(#${id}-blur)`} className="sc-mist m1">
-            <ellipse cx="420" cy="540" rx="520" ry="26" />
-            <ellipse cx="1280" cy="520" rx="460" ry="22" />
+          <g className="sc-mist m1" style={{ fill: `url(#${id}-mist)` }}>
+            <ellipse cx="420" cy="540" rx="560" ry="56" />
+            <ellipse cx="1280" cy="520" rx="500" ry="50" />
           </g>
         </g>
       )}
@@ -212,9 +215,9 @@ export default function Scene({ id, sunX = 1060, sunY = 330, trees = true, class
 
       {rich && (
         <g className="ly" data-d="0.24">
-          <g filter={`url(#${id}-blur)`} className="sc-mist m2">
-            <ellipse cx="800" cy="640" rx="700" ry="30" />
-            <ellipse cx="200" cy="670" rx="420" ry="22" />
+          <g className="sc-mist m2" style={{ fill: `url(#${id}-mist)` }}>
+            <ellipse cx="800" cy="640" rx="740" ry="62" />
+            <ellipse cx="200" cy="670" rx="460" ry="50" />
           </g>
         </g>
       )}

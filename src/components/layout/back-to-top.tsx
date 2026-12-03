@@ -1,21 +1,45 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+
+const RING = 119.4;
 
 /** Floating "back to top" button with a ring that fills as you scroll. */
 export default function BackToTop() {
-  const [p, setP] = useState(0);
+  const ring = useRef<SVGCircleElement>(null);
   const [show, setShow] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => {
-      const max = document.documentElement.scrollHeight - innerHeight;
-      setP(max > 0 ? scrollY / max : 0);
-      setShow(scrollY > 700);
+    // The ring is written straight to the DOM once per frame, so scrolling never re-renders React.
+    let raf = 0;
+    let max = 0;
+    const measure = () => (max = document.documentElement.scrollHeight - innerHeight);
+    const update = () => {
+      raf = 0;
+      const y = scrollY;
+      const p = max > 0 ? Math.min(1, y / max) : 0;
+      if (ring.current) ring.current.style.strokeDashoffset = String(RING * (1 - p));
+      setShow(y > 700);
     };
-    onScroll();
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    const onResize = () => {
+      measure();
+      onScroll();
+    };
+    measure();
+    update();
+    const ro = new ResizeObserver(onResize);
+    ro.observe(document.body);
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onResize);
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
+    };
   }, []);
 
   return (
@@ -30,7 +54,7 @@ export default function BackToTop() {
     >
       <svg viewBox="0 0 44 44" aria-hidden="true">
         <circle cx="22" cy="22" r="19" className="bg" />
-        <circle cx="22" cy="22" r="19" className="fg" style={{ strokeDashoffset: 119.4 * (1 - p) }} />
+        <circle ref={ring} cx="22" cy="22" r="19" className="fg" style={{ strokeDashoffset: RING }} />
       </svg>
       <span aria-hidden="true">↑</span>
     </button>

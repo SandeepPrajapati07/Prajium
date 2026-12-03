@@ -239,7 +239,10 @@ export default function MotionRuntime() {
     const label = cursor?.querySelector<HTMLElement>(".cursor-label");
     const mouse = { x: innerWidth / 2, y: innerHeight / 2, nx: 0, ny: 0 };
     const cpos = { x: mouse.x, y: mouse.y };
+    // Wakes the idle-by-default animation loop below (assigned once the loop exists).
+    let kick = () => {};
     on("mousemove", (e) => {
+      kick();
       mouse.x = e.clientX;
       mouse.y = e.clientY;
       mouse.nx = (e.clientX / innerWidth) * 2 - 1;
@@ -324,10 +327,16 @@ export default function MotionRuntime() {
       });
     }
 
-    /* ---------- scroll-driven: parallax, work track, process, progress ---------- */
-    const heroLayers = [...document.querySelectorAll<SVGGElement>(".hero-scene .ly")].map((el) => ({ el, d: Number(el.dataset.d || 0) }));
-    const footLayers = [...document.querySelectorAll<SVGGElement>(".footer-scene .ly")].map((el) => ({ el, d: Number(el.dataset.d || 0) }));
-    const footer = document.querySelector<HTMLElement>(".footer-scene");
+    /* ---------- scroll-driven: hero parallax, work track, process line, progress ----------
+     * Performance notes:
+     * - The loop only runs while something is actually changing (scroll, pointer easing),
+     *   then goes idle instead of burning a frame forever.
+     * - Element positions are measured once (and on resize / layout changes), so frames
+     *   never force a layout read.
+     * - The hero parallax moves the whole scene wrapper (a composited HTML layer) rather
+     *   than individual SVG groups, which would re-rasterise the SVG and its blur filters
+     *   every frame.
+     */
     const progress = document.querySelector<HTMLElement>(".progress");
     const work = document.querySelector<HTMLElement>(".work");
     const track = document.querySelector<HTMLElement>(".work-track");
@@ -335,9 +344,10 @@ export default function MotionRuntime() {
     const steps = document.querySelector<HTMLElement>(".steps");
     const stepsLine = document.querySelector<HTMLElement>(".steps-line");
 
+    const m = { vh: innerHeight, max: 0, workTop: 0, workDist: 0, trackDist: 0, stepsTop: 0, stepsH: 0, wide: innerWidth > 760 };
     const sizeWork = () => {
       if (!work || !track) return;
-      if (innerWidth <= 760) {
+      if (!m.wide) {
         work.style.height = "";
         track.style.transform = "";
         return;
@@ -345,60 +355,113 @@ export default function MotionRuntime() {
       const dist = track.scrollWidth - innerWidth;
       work.style.height = `${innerHeight + Math.max(0, dist)}px`;
     };
-    sizeWork();
-    on("resize", sizeWork);
-    // fonts can change widths after load
-    document.fonts?.ready.then(sizeWork);
+    const measure = () => {
+      m.vh = innerHeight;
+      m.wide = innerWidth > 760;
+      sizeWork();
+      const sy = scrollY;
+      m.max = document.documentElement.scrollHeight - m.vh;
+      if (work && track) {
+        m.workTop = work.getBoundingClientRect().top + sy;
+        m.workDist = work.offsetHeight - m.vh;
+        m.trackDist = track.scrollWidth - innerWidth;
+      }
+      if (steps) {
+        const r = steps.getBoundingClientRect();
+        m.stepsTop = r.top + sy;
+        m.stepsH = r.height;
+      }
+    };
 
     const lerp = { x: 0, y: 0 };
     let raf = 0;
+    let lastSy = -1;
+    let lastSteps = -1;
+    let lastWork = -1;
     const frame = () => {
+      raf = 0;
       const sy = scrollY;
-      lerp.x += (mouse.nx - lerp.x) * 0.06;
-      lerp.y += (mouse.ny - lerp.y) * 0.06;
+      let busy = false;
 
-      if (cursor) {
-        cpos.x += (mouse.x - cpos.x) * 0.22;
-        cpos.y += (mouse.y - cpos.y) * 0.22;
+      if (cursor && fine) {
+        const dx = mouse.x - cpos.x;
+        const dy = mouse.y - cpos.y;
+        cpos.x += dx * 0.22;
+        cpos.y += dy * 0.22;
         cursor.style.transform = `translate3d(${cpos.x}px, ${cpos.y}px, 0)`;
+        if (Math.abs(dx) + Math.abs(dy) > 0.3) busy = true;
       }
 
-      if (!reduce) {
-        if (sy < innerHeight * 1.2) {
-          for (const { el, d } of heroLayers) {
-            el.style.transform = `translate(${-lerp.x * d * 70}px, ${-lerp.y * d * 26 + sy * d * 0.55}px)`;
+      const parallax = !reduce && !!heroScene && sy < m.vh * 1.2;
+      if (parallax && fine) {
+        const lx = mouse.nx - lerp.x;
+        const ly = mouse.ny - lerp.y;
+        lerp.x += lx * 0.06;
+        lerp.y += ly * 0.06;
+        if (Math.abs(lx) + Math.abs(ly) > 0.002) busy = true;
+      }
+
+      if (sy !== lastSy || busy) {
+        if (parallax && heroScene) {
+          heroScene.style.transform = `translate3d(${-lerp.x * 14}px, ${sy * 0.32 - lerp.y * 8}px, 0) scale(1.04)`;
+        }
+        if (progress) progress.style.transform = `scaleX(${m.max > 0 ? Math.min(1, sy / m.max) : 0})`;
+
+        if (work && track && m.wide) {
+          const p = m.workDist > 0 ? clamp((sy - m.workTop) / m.workDist) : 0;
+          if (p !== lastWork) {
+            lastWork = p;
+            track.style.transform = `translate3d(${-p * m.trackDist}px, 0, 0)`;
+            if (workBar) workBar.style.transform = `scaleX(${p})`;
           }
         }
-        if (footer) {
-          const r = footer.getBoundingClientRect();
-          if (r.top < innerHeight) {
-            const p = clamp(1 - r.top / innerHeight);
-            for (const { el, d } of footLayers) el.style.transform = `translate(${-lerp.x * d * 40}px, ${(1 - p) * d * 260}px)`;
+
+        if (steps && stepsLine) {
+          const p = Math.round(clamp((m.vh * 0.85 - (m.stepsTop - sy)) / (m.stepsH + m.vh * 0.3)) * 1000) / 1000;
+          if (p !== lastSteps) {
+            lastSteps = p;
+            stepsLine.style.setProperty("--p", String(p));
           }
         }
+        lastSy = sy;
       }
 
-      const max = document.documentElement.scrollHeight - innerHeight;
-      if (progress) progress.style.transform = `scaleX(${max > 0 ? sy / max : 0})`;
-
-      if (work && track && innerWidth > 760) {
-        const r = work.getBoundingClientRect();
-        const dist = work.offsetHeight - innerHeight;
-        const p = dist > 0 ? clamp(-r.top / dist) : 0;
-        track.style.transform = `translate3d(${-p * (track.scrollWidth - innerWidth)}px, 0, 0)`;
-        if (workBar) workBar.style.transform = `scaleX(${p})`;
-      }
-
-      if (steps && stepsLine) {
-        const r = steps.getBoundingClientRect();
-        const p = clamp((innerHeight * 0.85 - r.top) / (r.height + innerHeight * 0.3));
-        stepsLine.style.setProperty("--p", String(p));
-      }
-
-      raf = requestAnimationFrame(frame);
+      if (busy) raf = requestAnimationFrame(frame);
     };
-    raf = requestAnimationFrame(frame);
-    cleanups.push(() => cancelAnimationFrame(raf));
+    kick = () => {
+      if (!raf) raf = requestAnimationFrame(frame);
+    };
+
+    measure();
+    kick();
+    let measureRaf = 0;
+    const remeasure = () => {
+      cancelAnimationFrame(measureRaf);
+      measureRaf = requestAnimationFrame(() => {
+        measure();
+        lastSy = -1;
+        lastWork = -1;
+        kick();
+      });
+    };
+    on("scroll", kick, { passive: true });
+    on("resize", remeasure);
+    // fonts and late content can change widths / page height after load
+    document.fonts?.ready.then(remeasure);
+    const ro = new ResizeObserver(remeasure);
+    ro.observe(document.body);
+    cleanups.push(() => {
+      ro.disconnect();
+      cancelAnimationFrame(measureRaf);
+      cancelAnimationFrame(raf);
+    });
+
+    /* ---------- pause decorative CSS animations while their section is off-screen ---------- */
+    const pio = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("is-off", !e.isIntersecting)), {
+      rootMargin: "120px 0px",
+    });
+    document.querySelectorAll("main section, footer").forEach((el) => pio.observe(el));
+    cleanups.push(() => pio.disconnect());
 
     return () => cleanups.forEach((f) => f());
   }, []);
