@@ -101,7 +101,7 @@ CI (`.github/workflows/ci.yml`) runs lint, typecheck, tests and build on every p
 
 ## Known limitations / next steps
 
-- **Placeholders to replace:** email `hello@yourcompany.com`, social links (empty → hidden), team initials → real photos/names, final company name.
+- **Placeholders to replace:** social links (empty → hidden), team initials → real photos/names, final company name.
 - Rate limiting is in-memory (per instance). Use Upstash Redis or similar on serverless/multi-instance hosting.
 - CSP allows `'unsafe-inline'` scripts (theme-init + JSON-LD). Move to nonce-based CSP if third-party scripts are added.
 - Single-page site for now. Planned: `/services/[slug]`, `/work/[slug]` case studies and an MDX blog with `generateStaticParams`.

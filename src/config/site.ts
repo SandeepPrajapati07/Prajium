@@ -40,7 +40,7 @@ export const siteConfig = {
     "Meta Ads",
     "Clinic management software",
   ],
-  email: "hello@yourcompany.com",
+  email: "info@buildbysandeep.dev",
   city: "Ahmedabad",
   country: "India",
   timezone: "Asia/Kolkata",
