@@ -1,4 +1,13 @@
 /**
+ * Public address used in canonicals, sitemap, robots, Open Graph and JSON-LD.
+ * Production builds fall back to the live domain, so a missing
+ * NEXT_PUBLIC_SITE_URL can never publish localhost links.
+ */
+const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL || (process.env.NODE_ENV === "production" ? "https://www.prajium.com" : "http://localhost:3000")
+).replace(/\/+$/, "");
+
+/**
  * Company-wide configuration. Change the brand name here and it updates
  * across the header, footer, metadata, JSON-LD and preloader.
  */
@@ -6,7 +15,7 @@ export const siteConfig = {
   name: "prajium",
   sub: "Innovations",
   legalName: "Prajium Innovations",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url: siteUrl,
   description:
     "A remote-first product, AI and engineering studio working with teams in India, the USA, the UK, Europe, the UAE, Canada and Australia. We build our own SaaS products and create AI agents, web & mobile apps, data pipelines and SEO/GEO growth systems.",
   /** Where we work with clients — used in copy and in JSON-LD `areaServed`. */
