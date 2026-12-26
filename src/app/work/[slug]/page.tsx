@@ -7,7 +7,10 @@ import ProjectCard from "@/components/shared/project-card";
 import ButtonLink from "@/components/ui/button";
 import { getProject, projects } from "@/data/projects";
 import { projectJsonLd } from "@/lib/seo";
+import SolutionLinks from "@/components/sections/solution-links";
+import { solutions } from "@/data/solutions";
 import MotionRuntime from "@/components/animations/motion-runtime";
+import { pageMeta } from "@/lib/page-meta";
 
 // Every slug is prerendered via generateStaticParams; unknown slugs 404.
 export const instant = false;
@@ -20,7 +23,7 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   const { slug } = await params;
   const p = getProject(slug);
   if (!p) return {};
-  return { title: p.title, description: p.summary, alternates: { canonical: `/work/${p.slug}` } };
+  return pageMeta({ title: p.seoTitle ?? p.title, description: p.seoDescription ?? p.summary, path: `/work/${p.slug}` });
 }
 
 export default async function ProjectPage({ params }: PageProps<"/work/[slug]">) {
@@ -30,6 +33,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
   const i = projects.indexOf(p);
   const next = projects[(i + 1) % projects.length];
   const isFlagship = p.category === "Product";
+  const relevant = solutions.filter((s) => s.relatedProjects.includes(p.slug));
   const related = projects.filter((x) => x.slug !== p.slug && x.category === p.category).slice(0, 3);
 
   return (
@@ -122,6 +126,8 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
           </ul>
         </section>
       )}
+
+      <SolutionLinks solutions={relevant} title="Need something like this?" />
 
       <nav className="case-next" aria-label="Next project">
         <Link href={`/work/${next.slug}`} data-cursor="Next">

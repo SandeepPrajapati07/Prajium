@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { breadcrumbJsonLd, faqJsonLd, organizationJsonLd, projectJsonLd, serviceJsonLd } from "@/lib/seo";
 import { siteConfig } from "@/config/site";
-import { getProject } from "@/data/projects";
+import { getProject, projects } from "@/data/projects";
+import { solutions } from "@/data/solutions";
+import { articles } from "@/data/blog";
+import { fullTitle, pageMeta } from "@/lib/page-meta";
 import { services } from "@/data/services";
 import { homeFaqs } from "@/data/home";
 import { GET as llms } from "@/app/llms.txt/route";
@@ -31,6 +34,30 @@ describe("structured data", () => {
   it("emits Service and FAQPage schema", () => {
     expect(JSON.parse(serviceJsonLd(services[0]))["@type"]).toBe("Service");
     expect(JSON.parse(faqJsonLd(homeFaqs)).mainEntity).toHaveLength(homeFaqs.length);
+  });
+});
+
+describe("search snippets", () => {
+  const entries = [
+    ...services.map((s) => [s.seoTitle, s.seoDescription]),
+    ...solutions.map((s) => [s.seoTitle, s.description]),
+    ...projects.map((p) => [p.seoTitle ?? p.title, p.seoDescription ?? p.summary]),
+    ...articles.map((a) => [a.seoTitle ?? a.title, a.excerpt]),
+  ];
+
+  it("fit in a search result and are unique", () => {
+    for (const [title, description] of entries) {
+      expect(fullTitle(title).length, title).toBeLessThanOrEqual(65);
+      expect(description.length, title).toBeLessThanOrEqual(165);
+    }
+    expect(new Set(entries.map(([t]) => t)).size).toBe(entries.length);
+    expect(siteConfig.metaDescription.length).toBeLessThanOrEqual(165);
+  });
+
+  it("give every page its own share image, title and URL", () => {
+    const meta = pageMeta({ title: "T", description: "D", path: "/x" });
+    expect(meta.openGraph).toMatchObject({ title: "T", url: "/x" });
+    expect(meta.openGraph?.images).toBeTruthy();
   });
 });
 

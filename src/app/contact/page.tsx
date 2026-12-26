@@ -4,12 +4,14 @@ import { ContactVisual } from "@/components/shared/hero-visuals";
 import ContactForm from "@/features/contact/contact-form";
 import { siteConfig } from "@/config/site";
 import MotionRuntime from "@/components/animations/motion-runtime";
+import { pageMeta } from "@/lib/page-meta";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: "Tell us about your product, AI or growth project. You'll hear back from an engineer within 24 hours.",
-  alternates: { canonical: "/contact" },
-};
+export const metadata: Metadata = pageMeta({
+  title: "Contact Us for a Fixed-Price Quote",
+  description:
+    "Tell us about your website, app, AI or SEO project. An engineer replies within 24 hours, and you get a written scope and fixed price within three days.",
+  path: "/contact",
+});
 
 const faqs = [
   { q: "How fast can you start?", a: "Usually within one to two weeks of a signed scope." },
@@ -40,9 +42,7 @@ export default function ContactPage() {
             <a className="copy-email big" href={`mailto:${siteConfig.email}`}>
               {siteConfig.email}
             </a>
-            <p>
-              HQ {siteConfig.city}, {siteConfig.country} · We overlap with US, UK, EU &amp; Gulf working hours
-            </p>
+            <p>Remote-first, working worldwide · We overlap with US, UK, EU &amp; Gulf working hours</p>
           </div>
           <ol className="next-steps reveal" aria-label="What happens next">
             {[

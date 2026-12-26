@@ -13,12 +13,12 @@ const serif = Fraunces({ variable: "--font-serif", subsets: ["latin"], weight: [
 const sans = Inter({ variable: "--font-sans", subsets: ["latin"], weight: ["200", "300", "400", "500", "600"] });
 const mono = JetBrains_Mono({ variable: "--font-mono", subsets: ["latin"], weight: ["400", "500"] });
 
-const title = `${siteConfig.legalName} — Product, AI & Engineering Studio for Teams Worldwide`;
+const title = `${siteConfig.legalName} | Web, AI & App Development Company`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: { default: title, template: `%s · ${siteConfig.legalName}` },
-  description: siteConfig.description,
+  description: siteConfig.metaDescription,
   alternates: { canonical: "/", types: { "text/plain": "/llms.txt" } },
   keywords: [...siteConfig.knowsAbout, ...siteConfig.markets.map((m) => `software development company ${m}`)],
   category: "technology",
@@ -29,10 +29,10 @@ export const metadata: Metadata = {
     url: "/",
     siteName: siteConfig.legalName,
     title,
-    description: siteConfig.description,
-    locale: "en_IN",
+    description: siteConfig.metaDescription,
+    locale: "en_US",
   },
-  twitter: { card: "summary_large_image", title, description: siteConfig.description },
+  twitter: { card: "summary_large_image", title, description: siteConfig.metaDescription },
   // Only production (NEXT_PUBLIC_SITE_URL set + VERCEL_ENV=production or no VERCEL_ENV) is indexable.
   robots: process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production" ? { index: false, follow: false } : undefined,
 };

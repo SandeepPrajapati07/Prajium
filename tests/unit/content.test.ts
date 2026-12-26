@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { projects, getProject, flagship } from "@/data/projects";
-import { services } from "@/data/services";
-import { articles, readingTime, slugify } from "@/data/blog";
+import { getService, services } from "@/data/services";
+import { solutions } from "@/data/solutions";
+import { articles, getArticle, readingTime, slugify } from "@/data/blog";
 import { mainNav, isActive } from "@/config/navigation";
 import sitemap from "@/app/sitemap";
 
@@ -21,6 +22,14 @@ describe("content integrity", () => {
 
   it("only links services to projects that exist", () => {
     for (const s of services) for (const slug of s.relatedProjects) expect(getProject(slug), `${s.slug} → ${slug}`).toBeDefined();
+  });
+
+  it("only links solutions to services, projects and articles that exist", () => {
+    for (const s of solutions) {
+      expect(getService(s.service), s.slug).toBeDefined();
+      for (const slug of s.relatedProjects) expect(getProject(slug), `${s.slug} → ${slug}`).toBeDefined();
+      if (s.relatedArticle) expect(getArticle(s.relatedArticle), s.slug).toBeDefined();
+    }
   });
 
   it("gives every article a table of contents and a sane reading time", () => {
@@ -49,7 +58,7 @@ describe("navigation", () => {
     const urls = sitemap().map((e) => new URL(e.url).pathname);
     for (const n of mainNav) expect(urls).toContain(n.href);
     expect(urls).toContain("/work/clinicturn");
-    expect(urls.length).toBe(1 + 5 + services.length + projects.length + articles.length);
+    expect(urls.length).toBe(1 + 5 + services.length + solutions.length + projects.length + articles.length);
   });
 });
 

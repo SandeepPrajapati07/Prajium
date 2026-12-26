@@ -18,6 +18,9 @@ export const siteConfig = {
   url: siteUrl,
   description:
     "A remote-first product, AI and engineering studio working with teams in India, the USA, the UK, Europe, the UAE, Canada and Australia. We build our own SaaS products and create AI agents, web & mobile apps, data pipelines and SEO/GEO growth systems.",
+  /** Search result snippet for the home page (keep under 160 characters). */
+  metaDescription:
+    "Prajium Innovations designs and builds websites, AI agents, mobile apps and SaaS for teams worldwide. Fixed scope and price in 3 days, weekly demos.",
   /** Where we work with clients — used in copy and in JSON-LD `areaServed`. */
   markets: ["India", "USA", "UK", "Europe", "UAE", "Canada", "Australia"],
   areaServed: ["IN", "US", "GB", "EU", "AE", "CA", "AU"],
@@ -28,6 +31,10 @@ export const siteConfig = {
     "AI voice agents",
     "Retrieval-augmented generation (RAG)",
     "Model Context Protocol (MCP)",
+    "Website design",
+    "Web development",
+    "Mobile app development",
+    "Custom CRM development",
     "Next.js",
     "React Native",
     "Python",
@@ -41,7 +48,6 @@ export const siteConfig = {
     "Clinic management software",
   ],
   email: "info@buildbysandeep.dev",
-  city: "Ahmedabad",
   country: "India",
   timezone: "Asia/Kolkata",
   tagline: "Create. Sustain. Transform.",

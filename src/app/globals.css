@@ -2084,7 +2084,7 @@ section {
   margin: 0 auto;
   padding: 44px var(--pad) 10px;
   display: grid;
-  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  grid-template-columns: 1.6fr 1fr 1.3fr 1fr 1fr;
   gap: 40px;
   border-top: 1px solid var(--line);
 }
@@ -9530,5 +9530,63 @@ html {
   .sc-motes,
   .sc-shooting {
     display: none;
+  }
+}
+
+/* =========================================================
+   SOLUTIONS
+   ========================================================= */
+.sol-fit > h2 {
+  font-size: clamp(36px, 5vw, 68px);
+  margin-bottom: 40px;
+}
+.sol-fit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 40px;
+}
+.sol-fit-grid ul {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 10px;
+  color: var(--muted);
+}
+.sol-more {
+  margin-top: 36px;
+  color: var(--muted);
+}
+.sol-more a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.sol-links {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 40px;
+}
+.sol-links li {
+  border-top: 1px solid var(--line);
+}
+.sol-links a {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 0;
+  font-family: var(--serif);
+  font-size: clamp(20px, 2vw, 26px);
+  transition: color 0.3s;
+}
+.sol-links a:hover {
+  color: var(--accent);
+}
+@media (max-width: 860px) {
+  .sol-fit-grid,
+  .sol-links {
+    grid-template-columns: 1fr;
   }
 }

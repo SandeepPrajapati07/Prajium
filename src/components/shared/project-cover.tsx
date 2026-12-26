@@ -567,7 +567,7 @@ function Mock({ kind }: { kind: CoverKind }) {
           <div className="mk-weather">
             <span className="sun" />
             <b>31°</b>
-            <small>Ahmedabad · Sunny</small>
+            <small>Today · Sunny</small>
           </div>
           <div className="mk-news">
             <i />

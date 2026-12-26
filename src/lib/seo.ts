@@ -2,6 +2,8 @@ import { activeSocials, siteConfig } from "@/config/site";
 import { founder } from "@/data/home";
 import type { Project } from "@/data/projects";
 import type { Service } from "@/data/services";
+import type { Article } from "@/data/blog";
+import type { Solution } from "@/data/solutions";
 
 /*
  * Structured data (schema.org JSON-LD) for SEO + GEO/AEO.
@@ -9,6 +11,8 @@ import type { Service } from "@/data/services";
  */
 
 const ORG_ID = `${siteConfig.url}/#organization`;
+/** The founder's own site describes the same person under this id, so both sites point at one entity. */
+const FOUNDER_ID = `${founder.links[0].href}/#person`;
 const SITE_ID = `${siteConfig.url}/#website`;
 
 /** Serialise safely for a <script type="application/ld+json"> (no raw "<"). */
@@ -32,10 +36,10 @@ export function organizationJsonLd() {
         description: siteConfig.description,
         slogan: siteConfig.tagline,
         numberOfEmployees: { "@type": "QuantitativeValue", value: 10 },
-        address: { "@type": "PostalAddress", addressLocality: siteConfig.city, addressCountry: "IN" },
+        address: { "@type": "PostalAddress", addressCountry: "IN" },
         areaServed,
         knowsAbout: siteConfig.knowsAbout,
-        founder: { "@type": "Person", name: founder.name, jobTitle: founder.role, url: founder.links[0].href },
+        founder: { "@type": "Person", "@id": FOUNDER_ID, name: founder.name, jobTitle: founder.role, url: founder.links[0].href },
         contactPoint: {
           "@type": "ContactPoint",
           contactType: "sales",
@@ -123,6 +127,39 @@ export function projectJsonLd(p: Project) {
     });
   }
   return ld({ ...base, "@type": "CreativeWork", creator: { "@id": ORG_ID, "@type": "Organization", name: siteConfig.legalName } });
+}
+
+export function solutionJsonLd(s: Solution) {
+  return ld({
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: s.title,
+    serviceType: s.name,
+    description: s.answer,
+    url: `${siteConfig.url}/solutions/${s.slug}`,
+    provider: { "@id": ORG_ID, "@type": "Organization", name: siteConfig.legalName },
+    areaServed,
+  });
+}
+
+export function articleJsonLd(a: Article) {
+  const url = `${siteConfig.url}/blog/${a.slug}`;
+  return ld({
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": `${url}#article`,
+    headline: a.title,
+    description: a.excerpt,
+    image: `${siteConfig.url}/opengraph-image`,
+    datePublished: a.date,
+    dateModified: a.updated ?? a.date,
+    author: { "@type": "Person", "@id": FOUNDER_ID, name: a.author.name, jobTitle: a.author.role, url: founder.links[0].href },
+    publisher: { "@id": ORG_ID, "@type": "Organization", name: siteConfig.legalName },
+    mainEntityOfPage: url,
+    articleSection: a.category,
+    keywords: a.tags.join(", "),
+    inLanguage: "en",
+  });
 }
 
 export function faqJsonLd(faqs: { q: string; a: string }[]) {

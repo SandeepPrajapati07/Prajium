@@ -9,6 +9,9 @@ export type Service = {
   numeral: string;
   title: string;
   tag: string;
+  seoTitle: string;
+  /** Search result snippet (keep under 160 characters). */
+  seoDescription: string;
   summary: string;
   intro: string;
   deliverables: { title: string; body: string }[];
@@ -25,9 +28,12 @@ export const services: Service[] = [
     numeral: "I",
     title: "Products",
     tag: "SaaS we own",
+    seoTitle: "SaaS & MVP Development Company",
+    seoDescription:
+      "SaaS and MVP development by a team that runs its own products: scope, design, multi-tenant build, billing, launch and support for founders worldwide.",
     summary: "We build and run our own software — owning products keeps our engineering honest.",
     intro:
-      "ClinicTurn, Xpenly and our voice AI platform are products we designed, shipped and still operate. The same playbook — multi-tenant architecture, billing, onboarding, live operations — is what we bring to founders who want a product, not a project.",
+      "ClinicTurn, Xpenly and our voice AI platform are products we designed and built ourselves. The same playbook — multi-tenant architecture, billing, onboarding, live operations — is what we bring to founders who want a product, not a project.",
     deliverables: [
       {
         title: "Product strategy & MVP scope",
@@ -53,6 +59,9 @@ export const services: Service[] = [
     numeral: "II",
     title: "AI Labs",
     tag: "Agents that ship",
+    seoTitle: "AI Agent Development Company",
+    seoDescription:
+      "AI agent development: voice agents, RAG chatbots and tool-calling agents on OpenAI, Claude and Gemini, with guardrails, testing and live monitoring.",
     summary: "Voice agents, RAG chatbots and tool-calling agents on OpenAI, Claude and Gemini — with monitoring.",
     intro:
       "We build AI features that hold up in production: voice agents that handle real call volume, knowledge assistants grounded in your documents, and agents that act inside your existing tools through function calling and MCP.",
@@ -90,6 +99,9 @@ export const services: Service[] = [
     numeral: "III",
     title: "Engineering",
     tag: "Web · Mobile · Data",
+    seoTitle: "Web, Mobile & Custom Software Development",
+    seoDescription:
+      "Custom software development: Next.js web apps, React Native mobile apps, Python and Node backends, web scraping and automation, built for production.",
     summary: "Next.js, React Native, FastAPI and Node — plus production scrapers and RPA built to run overnight.",
     intro:
       "Full-stack web apps, cross-platform mobile apps, backends and data pipelines. We treat everything like production from the first week: typed code, reviews, CI/CD and monitoring.",
@@ -121,9 +133,12 @@ export const services: Service[] = [
     numeral: "IV",
     title: "Growth",
     tag: "Found & chosen",
+    seoTitle: "SEO, GEO, AEO & Meta Ads Services",
+    seoDescription:
+      "Technical SEO, GEO and AEO to be found on Google and cited by ChatGPT, Claude and Perplexity, plus Meta Ads and social tracked to leads, not impressions.",
     summary: "Technical SEO, GEO/AEO for AI search, Meta Ads and social — measured in leads, not impressions.",
     intro:
-      "Search is no longer just ten blue links. We optimise for Google and for being cited by ChatGPT, Perplexity and Gemini, then back it up with ads and social that are tracked to real conversions.",
+      "Search is no longer just ten blue links. We optimise for Google and for being cited by ChatGPT, Claude, Perplexity and Gemini, then back it up with ads and social that are tracked to real conversions.",
     deliverables: [
       { title: "Technical SEO", body: "Core Web Vitals, schema, crawlability and site architecture." },
       { title: "GEO & AEO", body: "Answer-first content, entity schema, llms.txt and AI-crawler access so AI engines can quote you." },

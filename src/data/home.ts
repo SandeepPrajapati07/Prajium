@@ -39,7 +39,7 @@ export const stats: Stat[] = [
   { value: 4, label: "Years shipping" },
   { value: 34, suffix: "+", label: "Projects delivered" },
   { value: 10, label: "Builders in-house" },
-  { value: 3, label: "Own products live" },
+  { value: 3, label: "Own products built" },
   { value: 1000, suffix: "+", label: "Leads / day handled by our voice AI" },
 ];
 
@@ -66,7 +66,7 @@ export const divisions: Division[] = [
     numeral: "I",
     title: "Products",
     tag: "SaaS we own",
-    body: "We build and run our own software — ClinicTurn for clinics, Xpenly on the App Store, and a voice AI platform for sales teams. Owning products keeps our engineering honest.",
+    body: "We build and run our own software — ClinicTurn for clinics, Xpenly for personal finance, and a voice AI platform for sales teams. Owning products keeps our engineering honest.",
     points: ["Multi-tenant SaaS", "Billing & onboarding", "Live ops & analytics"],
   },
   {
@@ -105,7 +105,7 @@ export const founder = {
   initials: "SP",
   sketch: "founder" as SketchKind,
   role: "Founder & Lead Engineer",
-  location: "Ahmedabad, India",
+  location: "Working worldwide",
   bio: "A builder who ships for the world. Sandeep designs the product, writes the backend and scrapes the data when the source is messy — that's how ClinicTurn, the AI voice campaign platform, Xpenly and production Python scrapers got out the door.",
   quote: "If it has to stay up, we treat it like production from day one.",
   built: [
@@ -189,11 +189,11 @@ export const teamFlow: { stage: string; note: string; sketch: SketchKind; people
 export const homeFaqs: { q: string; a: string }[] = [
   {
     q: `What does ${siteConfig.legalName} do?`,
-    a: `${siteConfig.legalName} is a remote-first product, AI and engineering studio. We build our own SaaS products such as ClinicTurn, and we design and build AI agents, web and mobile apps, data pipelines and SEO/GEO growth systems for other companies.`,
+    a: `${siteConfig.legalName} is a remote-first product, AI and engineering studio founded by Sandeep Prajapati. We build our own SaaS products such as ClinicTurn, and we design and build websites, AI agents, web and mobile apps, data pipelines and SEO/GEO growth systems for other companies.`,
   },
   {
     q: "Which countries do you work with?",
-    a: "We work with teams in India, the USA, the UK, Europe, the UAE, Canada and Australia. Our team is headquartered in Ahmedabad, works remotely and overlaps with US, UK, EU and Gulf working hours.",
+    a: "We work with teams in India, the USA, the UK, Europe, the UAE, Canada and Australia. Our team works remotely and overlaps with US, UK, EU and Gulf working hours.",
   },
   {
     q: "What is ClinicTurn?",
@@ -205,7 +205,7 @@ export const homeFaqs: { q: string; a: string }[] = [
   },
   {
     q: "Do you do SEO, GEO and AEO?",
-    a: "Yes. We handle technical SEO, schema markup and Core Web Vitals, plus Generative and Answer Engine Optimisation so that ChatGPT, Perplexity and Gemini can understand and cite your site.",
+    a: "Yes. We handle technical SEO, schema markup and Core Web Vitals, plus Generative and Answer Engine Optimisation so that ChatGPT, Claude, Perplexity and Gemini can understand and cite your site.",
   },
   {
     q: "How do projects start and how are they priced?",

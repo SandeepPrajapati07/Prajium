@@ -8,8 +8,9 @@ import PostCard from "@/features/blog/post-card";
 import { articles, getArticle, readingTime, sortedArticles } from "@/data/blog";
 import { siteConfig } from "@/config/site";
 import { formatDate } from "@/lib/format";
-import { breadcrumbJsonLd } from "@/lib/seo";
+import { articleJsonLd, breadcrumbJsonLd } from "@/lib/seo";
 import MotionRuntime from "@/components/animations/motion-runtime";
+import { pageMeta } from "@/lib/page-meta";
 
 // Every slug is prerendered via generateStaticParams; unknown slugs 404.
 export const instant = false;
@@ -22,20 +23,12 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
   const { slug } = await params;
   const a = getArticle(slug);
   if (!a) return {};
-  return {
-    title: a.title,
+  return pageMeta({
+    title: a.seoTitle ?? a.title,
     description: a.excerpt,
-    alternates: { canonical: `/blog/${a.slug}` },
-    authors: [{ name: a.author.name }],
-    openGraph: {
-      type: "article",
-      title: a.title,
-      description: a.excerpt,
-      publishedTime: a.date,
-      modifiedTime: a.updated ?? a.date,
-      tags: a.tags,
-    },
-  };
+    path: `/blog/${a.slug}`,
+    article: { publishedTime: a.date, modifiedTime: a.updated ?? a.date, tags: a.tags, author: a.author.name },
+  });
 }
 
 export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">) {
@@ -50,22 +43,10 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
     .filter((x) => x.slug !== a.slug && x.category === a.category)
     .concat(sortedArticles.filter((x) => x.slug !== a.slug && x.category !== a.category))
     .slice(0, 2);
-  const ld = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: a.title,
-    description: a.excerpt,
-    datePublished: a.date,
-    dateModified: a.updated ?? a.date,
-    author: { "@type": "Person", name: a.author.name },
-    publisher: { "@type": "Organization", name: siteConfig.legalName },
-    mainEntityOfPage: `${siteConfig.url}/blog/${a.slug}`,
-    keywords: a.tags.join(", "),
-  };
 
   return (
     <article className="article">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: articleJsonLd(a) }} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: breadcrumbJsonLd([{ label: "Blog", href: "/blog" }, { label: a.title }]) }}

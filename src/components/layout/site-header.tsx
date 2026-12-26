@@ -113,7 +113,7 @@ export default function SiteHeader() {
   // Live studio clock in the menu footer.
   useEffect(() => {
     const fmt = new Intl.DateTimeFormat("en-IN", { hour: "2-digit", minute: "2-digit", timeZone: siteConfig.timezone, hour12: true });
-    const tick = () => setClock(`${siteConfig.city} · ${fmt.format(new Date())} IST`);
+    const tick = () => setClock(`${fmt.format(new Date())} IST`);
     tick();
     const id = setInterval(tick, 20_000);
     return () => clearInterval(id);
@@ -309,7 +309,7 @@ export default function SiteHeader() {
 
           <aside className="menu-info" aria-label="Studio info">
             <div className="mi-block mi-now">
-              <p className="mi-h">Studio time · HQ Ahmedabad</p>
+              <p className="mi-h">Studio time</p>
               <p className="mi-clock">{clock}</p>
               <p className="mi-status">
                 <span className="pulse" aria-hidden="true" /> Open for projects worldwide

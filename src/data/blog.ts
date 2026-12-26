@@ -18,6 +18,8 @@ export type Block =
 export type Article = {
   slug: string;
   title: string;
+  /** Shorter search title when the headline is too long for a result. */
+  seoTitle?: string;
   excerpt: string;
   category: BlogCategory;
   date: string; // ISO
@@ -38,6 +40,7 @@ export const articles: Article[] = [
     slug: "ai-voice-agents-at-scale",
     art: "voice",
     title: "What it takes to run an AI voice agent on 1,000 calls a day",
+    seoTitle: "How to Run an AI Voice Agent on 1,000 Calls a Day",
     excerpt:
       "Latency budgets, queues, tool calls and human handoff — the unglamorous parts that decide whether a voice agent survives real traffic.",
     category: "Voice AI",
@@ -208,6 +211,7 @@ export const articles: Article[] = [
     slug: "geo-aeo-ai-search",
     art: "geo",
     title: "GEO & AEO: how to get cited by ChatGPT, Perplexity and Gemini",
+    seoTitle: "GEO & AEO: How to Get Cited by ChatGPT and Perplexity",
     excerpt:
       "People now ask AI assistants before they search. Generative and answer engine optimisation is how your site becomes the source they quote.",
     category: "AI Search",

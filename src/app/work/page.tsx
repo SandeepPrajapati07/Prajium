@@ -8,13 +8,14 @@ import CategoryFilter from "@/components/shared/category-filter";
 import { flagship, projectCategories, projects } from "@/data/projects";
 import { slugify } from "@/data/blog";
 import MotionRuntime from "@/components/animations/motion-runtime";
+import { pageMeta } from "@/lib/page-meta";
 
-export const metadata: Metadata = {
-  title: "Work",
+export const metadata: Metadata = pageMeta({
+  title: "Our Work: SaaS, AI, Web & Mobile Projects",
   description:
-    "Products we own and software we've shipped: ClinicTurn, an AI voice campaign platform, Xpenly, healthcare systems, CRMs, scrapers and more.",
-  alternates: { canonical: "/work" },
-};
+    "See 34 projects from Prajium Innovations: ClinicTurn, an AI voice campaign platform, healthcare systems, CRMs, mobile apps, scrapers and more.",
+  path: "/work",
+});
 
 export default function WorkPage() {
   const rest = projects.slice(1);

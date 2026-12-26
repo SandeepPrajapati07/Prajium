@@ -8,7 +8,10 @@ import ButtonLink from "@/components/ui/button";
 import { getService, services } from "@/data/services";
 import { getProject } from "@/data/projects";
 import { faqJsonLd, serviceJsonLd } from "@/lib/seo";
+import SolutionLinks from "@/components/sections/solution-links";
+import { solutionsFor } from "@/data/solutions";
 import MotionRuntime from "@/components/animations/motion-runtime";
+import { pageMeta } from "@/lib/page-meta";
 
 // Every slug is prerendered via generateStaticParams; unknown slugs 404.
 export const instant = false;
@@ -21,7 +24,7 @@ export async function generateMetadata({ params }: PageProps<"/services/[slug]">
   const { slug } = await params;
   const s = getService(slug);
   if (!s) return {};
-  return { title: s.title, description: s.summary, alternates: { canonical: `/services/${s.slug}` } };
+  return pageMeta({ title: s.seoTitle, description: s.seoDescription, path: `/services/${s.slug}` });
 }
 
 export default async function ServicePage({ params }: PageProps<"/services/[slug]">) {
@@ -74,6 +77,8 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
           ))}
         </ul>
       </section>
+
+      <SolutionLinks solutions={solutionsFor(s.slug)} title="Go deeper" />
 
       {related.length > 0 && (
         <section className="related" aria-labelledby="rel-title">

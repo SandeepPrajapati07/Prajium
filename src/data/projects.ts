@@ -43,6 +43,9 @@ export type Project = {
   category: ProjectCategory;
   featured: boolean;
   badge?: string;
+  /** Search title and snippet; default to the title and summary. */
+  seoTitle?: string;
+  seoDescription?: string;
   summary: string;
   problem?: string;
   solution?: string;
@@ -60,6 +63,9 @@ export const projects: Project[] = [
     category: "Product",
     featured: true,
     badge: "Our flagship SaaS",
+    seoTitle: "ClinicTurn: WhatsApp Clinic Management Software",
+    seoDescription:
+      "ClinicTurn is clinic management software for OPD practices: WhatsApp booking, live token queues, visit records and digital prescriptions. No patient app.",
     summary:
       "WhatsApp-first clinic management for OPD practices: bookings, live token queues, visit records, digital prescriptions and desk tools in one browser workspace. No patient app.",
     problem: "Clinics juggle phone calls, paper registers and endless “when is my turn?” questions across disconnected tools.",
@@ -84,6 +90,9 @@ export const projects: Project[] = [
     category: "AI & Data",
     featured: true,
     badge: "1000+ leads / campaign",
+    seoTitle: "AI Voice Campaign Platform Case Study",
+    seoDescription:
+      "How we built an AI voice platform for outbound campaigns: drag-and-drop agent builder, live call monitoring and analytics for 1,000+ leads per campaign.",
     summary:
       "Enterprise SaaS that automates outbound voice campaigns with AI agents — separate admin and client portals, a drag-and-drop agent builder, live call monitoring and analytics.",
     problem: "Businesses needed to run voice call campaigns at scale without a room full of callers.",
@@ -104,12 +113,13 @@ export const projects: Project[] = [
     title: "Xpenly",
     category: "Mobile",
     featured: true,
-    badge: "Live on the App Store",
+    badge: "React Native app",
+    seoTitle: "Xpenly: Expense & Income Tracker App",
     summary:
       "Expense and income management app: budgets, recurring transactions, interactive charts, export reports, multi-currency and secure cloud sync.",
     problem: "People lacked a clean, fast way to track spending and income on mobile.",
     solution: "A React Native app for iOS and Android with category tracking, budgets, recurring entries, charts and cloud sync.",
-    result: "Published on the App Store with multi-currency support and recurring transactions.",
+    result: "A cross-platform app with multi-currency support, recurring transactions and cloud sync.",
     stack: ["React Native", "TypeScript", "Node.js", "Express.js", "MongoDB"],
     cover: "phone",
   },
@@ -209,6 +219,8 @@ export const projects: Project[] = [
     category: "Backend",
     featured: false,
     badge: "10K+ req/s",
+    seoDescription:
+      "High-performance API gateway with rate limiting, JWT authentication and Redis caching in a microservices architecture, handling 10K+ requests per second.",
     summary:
       "High-performance gateway with rate limiting, authentication, caching and a microservices architecture, handling 10K+ requests per second with Redis caching and JWT auth.",
     stack: ["Node.js", "Express", "Redis", "JWT", "Docker"],

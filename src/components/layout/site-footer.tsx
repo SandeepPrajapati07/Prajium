@@ -3,6 +3,7 @@ import Logo from "@/components/shared/logo";
 import SeaScene from "@/components/shared/sea-scene";
 import { activeSocials, siteConfig } from "@/config/site";
 import { footerNav } from "@/config/navigation";
+import { solutions } from "@/data/solutions";
 
 export default function SiteFooter() {
   return (
@@ -33,6 +34,14 @@ export default function SiteFooter() {
             </Link>
           ))}
         </nav>
+        <nav className="f-col" aria-label="Services">
+          <h2 className="f-h">Services</h2>
+          {solutions.map((s) => (
+            <Link key={s.slug} href={`/solutions/${s.slug}`}>
+              {s.name}
+            </Link>
+          ))}
+        </nav>
         <nav className="f-col" aria-label="Company">
           <h2 className="f-h">Company</h2>
           {footerNav.company.map((l) => (
@@ -43,9 +52,7 @@ export default function SiteFooter() {
         </nav>
         <div className="f-col">
           <h2 className="f-h">Studio</h2>
-          <span className="f-muted">
-            {siteConfig.city}, {siteConfig.country}
-          </span>
+          <span className="f-muted">Working worldwide</span>
           <span className="f-muted">Remote-first · India, USA, UK, EU, UAE</span>
           {activeSocials.map((s) => (
             <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer">

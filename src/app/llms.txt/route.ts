@@ -2,6 +2,7 @@ import { siteConfig } from "@/config/site";
 import { founder, homeFaqs } from "@/data/home";
 import { projects } from "@/data/projects";
 import { services } from "@/data/services";
+import { solutions } from "@/data/solutions";
 import { sortedArticles } from "@/data/blog";
 
 // llms.txt — a plain-language map of the site for AI assistants (GEO).
@@ -13,10 +14,13 @@ export function GET() {
     "",
     `> ${siteConfig.description}`,
     "",
-    `Founder: ${founder.name} (${founder.role}). Headquarters: ${siteConfig.city}, ${siteConfig.country}. Works with clients in ${siteConfig.markets.join(", ")}. Contact: ${siteConfig.email}`,
+    `Founder: ${founder.name} (${founder.role}). Remote-first. Works with clients in ${siteConfig.markets.join(", ")}. Contact: ${siteConfig.email}`,
     "",
     "## Services",
     ...services.map((s) => `- [${s.title}](${u(`/services/${s.slug}`)}): ${s.summary}`),
+    "",
+    "## Solutions",
+    ...solutions.map((s) => `- [${s.name}](${u(`/solutions/${s.slug}`)}): ${s.answer}`),
     "",
     "## Own products",
     ...projects

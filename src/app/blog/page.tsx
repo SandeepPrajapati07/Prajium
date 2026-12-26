@@ -5,14 +5,17 @@ import AskVisual from "@/components/shared/ask-visual";
 import ArticleArt from "@/components/shared/article-art";
 import BlogExplorer from "@/features/blog/blog-explorer";
 import MotionRuntime from "@/components/animations/motion-runtime";
+import { pageMeta } from "@/lib/page-meta";
 import { blogCategories, readingTime, sortedArticles } from "@/data/blog";
 import { formatDate } from "@/lib/format";
 
-export const metadata: Metadata = {
-  title: "Blog",
-  description: "Practical notes on voice agents, RAG, MCP, AI search and LLM engineering — from a team that ships AI to production.",
-  alternates: { canonical: "/blog", types: { "application/rss+xml": "/blog/rss.xml" } },
-};
+export const metadata: Metadata = pageMeta({
+  title: "AI Engineering & AI Search Blog",
+  description:
+    "Practical guides on AI voice agents, RAG, MCP, GEO and AEO, and testing LLM features, written by a team that ships AI to production.",
+  path: "/blog",
+  types: { "application/rss+xml": "/blog/rss.xml" },
+});
 
 export default function BlogPage() {
   const [featured, ...rest] = sortedArticles;

@@ -6,13 +6,14 @@ import StatsSection from "@/components/sections/stats-section";
 import SectionHeading from "@/components/shared/section-heading";
 import TeamSection from "@/components/sections/team-section";
 import MotionRuntime from "@/components/animations/motion-runtime";
+import { pageMeta } from "@/lib/page-meta";
 
-export const metadata: Metadata = {
-  title: "About",
+export const metadata: Metadata = pageMeta({
+  title: "About Our Product, AI & Web Studio",
   description:
-    "A remote-first, 10-person product and engineering studio that builds its own products — and builds them for teams in India, the USA, the UK, Europe and the UAE.",
-  alternates: { canonical: "/about" },
-};
+    "Prajium Innovations is a remote-first, 10-person studio founded by Sandeep Prajapati. We build our own SaaS products, and websites, apps and AI for clients.",
+  path: "/about",
+});
 
 const principles = [
   { t: "Builders, not middlemen", d: "The people who scope your project write, deploy and monitor it. No hand-offs." },
@@ -33,7 +34,7 @@ export default function AboutPage() {
             A small studio that builds <em>like a product company.</em>
           </>
         }
-        lead="We're ten engineers, designers and growth specialists — headquartered in Ahmedabad, remote-first, and working with teams across India, the USA, the UK, Europe, the UAE, Canada and Australia. We build our own products — ClinicTurn, Xpenly, a voice AI platform — and bring the same standards to yours."
+        lead="We're ten engineers, designers and growth specialists — remote-first, and working with teams across India, the USA, the UK, Europe, the UAE, Canada and Australia. We build our own products — ClinicTurn, Xpenly, a voice AI platform — and bring the same standards to yours."
       />
       <StatsSection />
       <AboutSection withLink={false} />

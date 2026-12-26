@@ -6,15 +6,18 @@ import ProjectCover from "@/components/shared/project-cover";
 import ProcessSection from "@/components/sections/process-section";
 import SectionHeading from "@/components/shared/section-heading";
 import MotionRuntime from "@/components/animations/motion-runtime";
+import { pageMeta } from "@/lib/page-meta";
 import { services, stackGroups } from "@/data/services";
+import SolutionLinks from "@/components/sections/solution-links";
+import { solutions } from "@/data/solutions";
 import EngagementSection from "@/components/sections/engagement-section";
 
-export const metadata: Metadata = {
-  title: "Services",
+export const metadata: Metadata = pageMeta({
+  title: "Web, AI, App Development & SEO Services",
   description:
-    "Products, AI Labs, Engineering and Growth — four divisions of one 10-person team, from first prototype to the campaign that brings customers in.",
-  alternates: { canonical: "/services" },
-};
+    "Website design, AI agents, mobile apps, custom software, web scraping and SEO, GEO and AEO, delivered by one 10-person team for clients worldwide.",
+  path: "/services",
+});
 
 export default function ServicesPage() {
   const allFaqs = services.flatMap((s) => s.faqs.slice(0, 1).map((f) => ({ ...f, area: s.title })));
@@ -76,6 +79,8 @@ export default function ServicesPage() {
           </article>
         ))}
       </section>
+
+      <SolutionLinks solutions={solutions} title="Looking for something specific?" />
 
       <EngagementSection />
 
